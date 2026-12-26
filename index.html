@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>知识行动 · 干员对抗答题</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0f0c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05070a;overflow:hidden;
@@ -1313,5 +1319,6 @@ w.style.top=(por?0:((window.innerHeight-540*s2)/2))+'px';
 document.documentElement.style.background='#0a0f0c';}
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,120)});fit();})();
 </script>
+<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
