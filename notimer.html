@@ -178,16 +178,6 @@ body:has(#lyMenu.show) #topbar,body:has(#lyOver.show) #topbar,body:has(#lyClear.
 button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 }
 </style>
-<style id="CARDFIX">
-
-#tip::-webkit-scrollbar{width:6px}#tip::-webkit-scrollbar-thumb{background:#2b4a3a;border-radius:3px}
-@media (min-height:700px){#tip{max-height:272px!important}}
-</style>
-<style id="CARDFIX2">
-#card{top:170px!important;bottom:auto!important;max-height:358px!important;overflow-y:auto!important;overscroll-behavior:contain;}
-#card::-webkit-scrollbar{width:6px}#card::-webkit-scrollbar-thumb{background:#2b4a3a;border-radius:3px}
-#tip{max-height:none!important;overflow:visible!important;}
-</style>
 <style id="STICKYBTN">
 #card{display:flex!important;flex-direction:column!important;overflow:hidden!important;}
 #tip{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;}
@@ -202,14 +192,11 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #tip{padding-bottom:88px!important}
 #nextRow{position:sticky;bottom:0;background:#0d1512!important;box-shadow:0 -10px 14px -8px #0d1512;z-index:5}
 </style>
-<style id="FOOTROW2">
-#nextRow{position:static!important;background:transparent!important;box-shadow:none!important;margin-top:12px!important;padding:0!important;text-align:right}
-#tip{padding-bottom:24px!important}
-</style>
-<style id="FOOTFLEX">
-#card{display:flex!important;flex-direction:column!important}
-#tip{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
-#nextRow{position:static!important;flex:0 0 auto!important;margin:10px 0 0 0!important;padding:8px 0 2px 0!important;background:transparent!important;box-shadow:none!important;text-align:right}
+<style id="CARDFINAL">
+#card{top:172px!important;bottom:auto!important;height:356px!important;max-height:356px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#qOpts{flex:0 0 auto!important}
+#tip{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;overflow-y:auto!important;padding-bottom:6px!important}
+#nextRow{display:block!important;flex:0 0 auto!important;position:static!important;margin:6px 0 0 0!important;padding:6px 0 0 0!important;min-height:44px!important;background:transparent!important;box-shadow:none!important;text-align:right!important;order:99}
 </style>
 <style id="NOTIMERCSS">#timer{display:none!important}</style>
 </head>
@@ -1402,14 +1389,6 @@ document.documentElement.style.background='#0a0f0c';}
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,120)});fit();})();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-<script id="INLINEFIX">
-(function(){function fix(){var c=document.getElementById('card'),n=document.getElementById('nextRow'),t=document.getElementById('tip');
-if(c){c.style.display='flex';c.style.flexDirection='column';}
-if(t){t.style.flex='1 1 auto';t.style.minHeight='0';t.style.overflowY='auto';}
-if(n){n.style.position='static';n.style.flex='0 0 auto';n.style.marginTop='10px';
-n.style.background='transparent';n.style.boxShadow='none';n.style.zIndex='auto';}}
-document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',function(){fix();setTimeout(fix,300);setInterval(fix,900);});})();
-</script>
 <style id="MTS2">
 .opt .l{display:inline-block;margin-right:10px}.mt-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.2}.mt-fr i{font-style:normal;display:block;padding:0 5px}.mt-fr i:first-child{border-bottom:1px solid currentColor}.mt-sq{border-top:1.5px solid currentColor;padding:0 4px;margin-left:2px;display:inline-block;border-radius:2px}</style>
 <script id="MTJS2">
@@ -1433,7 +1412,5 @@ new MutationObserver(run).observe(document.documentElement,{childList:true,subtr
 setInterval(function(){run();countM();},400);
 })();
 </script>
-<style id="FOOTFIX3">#tip{padding-bottom:96px!important}</style>
-<script>/*FOOTFIX3*/window.addEventListener('DOMContentLoaded',function(){function f(){var n=document.getElementById('nextRow');if(!n)return;n.style.setProperty('position','static','important');n.style.setProperty('background','transparent','important');n.style.setProperty('box-shadow','none','important');n.style.setProperty('margin-top','14px','important');n.style.setProperty('z-index','auto','important');}f();document.addEventListener('click',function(){setTimeout(f,50);},true);setInterval(f,700);});</script>
 </body>
 </html>
