@@ -977,6 +977,14 @@ const OEM={
 /*chFit 角色尺寸/位置跟随题卡上沿，避免被血条裁切*/
 function chFit(){var e=document.getElementById('tip');var t=e?e.getBoundingClientRect().top:300;if(!t||t<70)t=300;var h=Math.max(38,Math.min(104,t-62));return {h:h,y:t-6};}
 function oeBlk(q,L){for(var k in OEM){if(q.q.indexOf(k)>=0){var o=OEM[k],h='<div style="margin-top:7px;padding:6px 9px;border-left:3px solid #7cf7c4;background:rgba(124,247,196,.06);color:#bfe9d4;font-size:13px;line-height:1.7"><b>逐项错因</b><br>';var wi=0;q.o.forEach(function(t,i){if(i!==q.a){var r=o[wi++];if(!r){var ph=['把因果方向说反了','把判定口径换掉了','多加了题干没有的条件'];r=ph[wi%3]+'——「'+t+'」按『'+(q.k||'本题')+'』判定不成立。';}h+='· '+L[i]+'：'+r+'<br>';wi++;}});return h+'</div>';}}return '';}
+function oeAll(q,L){var o=null;for(var k in OEM){if(q.q.indexOf(k)>=0){o=OEM[k];break;}}
+ var ph=['把因果方向说反了','把判定口径换掉了','多加了题干没有的条件'];
+ var h='<div style="margin-top:7px;padding:6px 9px;border-left:3px solid #7cf7c4;background:rgba(124,247,196,.06);color:#bfe9d4;font-size:13px;line-height:1.7"><b>逐项错因</b><br>';
+ var wi=0;
+ q.o.forEach(function(t,i){if(i===q.a)return;var r=o&&o[wi];
+  if(!r)r=ph[wi%3]+'——「'+t+'」按『'+(q.k||'本题')+'』判定不成立。';
+  h+='· '+L[i]+'：'+r+'<br>';wi++;});
+ return h+'</div>';}
 function pick(sel){
   if(locked||state!=='battle') return;
   locked=true;
@@ -1006,7 +1014,7 @@ function pick(sel){
     var _L=['A','B','C','D'], rl='', _OLX='';
     q.o.forEach(function(t,i){ rl+=(i===q.a?'<b>':'')+_L[i]+'. '+t+' → '+(q.rmap?q.rmap[i]:'')+(i===q.a?'</b>':'')+'<br>'; });
     q.o.forEach(function(t,i){ var _r=(i===q.a)?'<b>（正确）</b>':'<span style="color:#6e8579">　— 与考点「'+(q.k||'本题')+'」不符</span>'; _OLX+='<div style="margin:2px 0;color:'+(i===q.a?'#7cf7c4':'#9fb2a7')+'">'+(i===q.a?'✓ ':'✗ ')+_L[i]+'. '+t+_r+'</div>'; });
-    tip.innerHTML += '　造成 '+d+' 点伤害'+(combo>1?'（连击 ×'+combo+'）':'')+extra+'<hr style="border:0;border-top:1px solid #26332c;margin:6px 0">'+(q.rmap?rl:_OLX)+oeBlk(q,_L)+'<div style="color:#8ea3c4;margin-top:6px">'+q.e+'</div>'+((q.fx||fxOf(q))?'<div class="fml">'+mrend(q.fx||fxOf(q))+'</div>':'');
+    tip.innerHTML += '　造成 '+d+' 点伤害'+(combo>1?'（连击 ×'+combo+'）':'')+extra+'<hr style="border:0;border-top:1px solid #26332c;margin:6px 0">'+(q.rmap?rl:_OLX)+oeAll(q,_L)+'<div style="color:#8ea3c4;margin-top:6px">'+q.e+'</div>'+((q.fx||fxOf(q))?'<div class="fml">'+mrend(q.fx||fxOf(q))+'</div>':'');
     anim='attack'; animT=0; hitDone=false; showCombo();
   }else{
     combo=0; healCount=0;
