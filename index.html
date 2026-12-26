@@ -193,11 +193,15 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #tip{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;}
 #tip{padding-bottom:44px!important;}
 #nextRow{flex:0 0 auto!important;position:sticky!important;bottom:0!important;z-index:6;
- background:linear-gradient(180deg,rgba(10,16,13,0),rgba(10,16,13,.92) 38%);padding-top:10px;}
+ background:#0a100d;padding-top:10px;}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
+<style id="FOOTPAD">
+#tip{padding-bottom:88px!important}
+#nextRow{position:sticky;bottom:0;background:#0d1512!important;box-shadow:0 -10px 14px -8px #0d1512;z-index:5}
+</style>
 </head>
 <body>
 <div id="ROTATEHINT"><div style="font-size:38px">↻</div>请横过手机游玩<br><span style="color:#6e8579;font-size:13px">点下面按钮可自动全屏横屏</span><button id="rotBtn" style="margin-top:16px;padding:12px 26px;border-radius:10px;border:1px solid #7cf7c4;background:#12291e;color:#7cf7c4;font-size:16px">进入横屏全屏</button></div><script>document.addEventListener("click",function(e){if(!e.target||e.target.id!=="rotBtn")return;var d=document.documentElement;try{(d.requestFullscreen?d.requestFullscreen():d.webkitRequestFullscreen&&d.webkitRequestFullscreen());}catch(_){ }setTimeout(function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(_){ }var h=document.getElementById("ROTATEHINT");if(h)h.style.display="none";if(typeof fit==="function")fit();else window.dispatchEvent(new Event("resize"));},260);});</script>
