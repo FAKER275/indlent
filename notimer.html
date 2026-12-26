@@ -27,7 +27,9 @@ canvas#cv{display:block;width:960px;height:540px}
 .hp.e i{background:linear-gradient(90deg,#8f2f2f,#e07a5f)}
 .hp .txt{position:absolute;inset:0;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#04120a}
 .side.r .hp .txt{color:#1a0505}
-#roundInfo{flex:none;text-align:center}
+#roundInfo>*:not(#chName):not(#qNum){display:none!important}
+#pName,#eName{z-index:1!important;position:relative}
+#roundInfo{position:relative;z-index:26;background:#0a100d!important;padding:2px 24px 2px 96px;border-radius:8px;box-shadow:0 0 0 1px #1d2f26;text-align:center;min-width:250px}
 #roundInfo .ch{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--acc)}
 #roundInfo .qn{font-size:10.5px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
 
