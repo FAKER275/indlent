@@ -1053,6 +1053,11 @@ const FXM={
 };
 function fxOf(q){for(var k in FXM){if(q.q.indexOf(k)>=0)return FXM[k];}return '';}
 const OEM={
+"季节指数的作用是":["长期趋势的载体是移动平均线或趋势方程，衡量的是三五年以上的长期涨跌，与一年内的季节差异不是一回事。","消除随机波动是修匀/平滑（移动平均、指数平滑）的作用，季节指数恰恰保留周期性波动，只度量有规律的季节差异。","循环波动是 2–10 年的景气周期，用剩余法或周期图分析；季节指数只管一年内的重复模式，用它预测循环是时间尺度错位。"],
+"经济订货批量模型中，随着订货批量增大":["每次订货成本是每下一单的固定支出，与批量大小无关，批量大只是次数少、总额随之下降。","单位采购价格在 EOQ 基本模型里假定固定，不随批量变动（有数量折扣时才变），所以不会因批量增大而下降。","单位缺货成本取决于缺货程度与服务水平，与订货批量无直接关系，EOQ 模型本身假设不允许缺货。"],
+"EOQ 模型的基本假设不包括":["需求均匀且可预测是 EOQ 的前提之一，否则要改用随机需求模型。","不允许缺货是 EOQ 的基本假设，缺货模型属于允许缺货的扩展版本。","订货提前期固定是 EOQ 的经典假设，用来把再订货点确定下来。"],
+"材料价格差异的计算口径是":["（实际用量−标准用量）×标准价格 是数量差异的算式，衡量用料多少，不衡量价格。","实际价格×标准用量 只是按实际价格算的标准用量成本，不是两个价格之差，得不到价格差异。","标准价格×标准用量 是标准成本总额本身，不含任何差异信息。"],
+
 "责任中心按权责范围分为":["按可控范围划分的责任中心只有成本中心、利润中心、投资中心三类，本项缺了利润中心。","费用中心、收入中心不是按可控范围划分的独立类别，二者分别归入成本中心与利润中心考察。","“结算中心”是内部结算机构，不是责任中心的分类口径，属于把机构名称混进了分类。","预算中心、考核中心、审计中心是管理职能或机构名称，不是责任中心类型。"],
 "剩余收益的计算式是":["把加号写进了公式，剩余收益是营业利润减去投资应计报酬，不是相加。","投资额×投资报酬率是投资应计的最低报酬，不是剩余收益本身，漏了减营业利润这一步。","既加号又漏减项，同时犯了两处错，剩余收益只能是营业利润减投资额乘最低报酬率。"],
 "短期经营决策中，沉没成本属于":["沉没成本已经发生且无法改变，不属于相关成本。","沉没成本恰好是无关成本的典型代表，不随方案改变，决策时应剔除。","机会成本是放弃的潜在收益，与已花掉的沉没成本性质相反。","专属成本指可明确归属某方案的增量成本，与沉没成本不是一回事。"]};
@@ -1403,6 +1408,23 @@ if(t){t.style.flex='1 1 auto';t.style.minHeight='0';t.style.overflowY='auto';}
 if(n){n.style.position='static';n.style.flex='0 0 auto';n.style.marginTop='10px';
 n.style.background='transparent';n.style.boxShadow='none';n.style.zIndex='auto';}}
 document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',function(){fix();setTimeout(fix,300);setInterval(fix,900);});})();
+</script>
+<style id="MTS2">.mt-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.2}.mt-fr i{font-style:normal;display:block;padding:0 5px}.mt-fr i:first-child{border-bottom:1px solid currentColor}.mt-sq{border-top:1.5px solid currentColor;padding:0 4px;margin-left:2px;display:inline-block;border-radius:2px}</style>
+<script id="MTJS2">
+(function(){
+function frac(s){var m=s.match(/^([\s\S]*?)\s*\u00f7\s*([\s\S]*)$/);
+ if(!m)return null;return '<span class="mt-fr"><i>'+m[1].trim()+'</i><i>'+m[2].trim()+'</i></span>';}
+function conv(t){var g=t.match(/\u221a\s*\(([^()]*)\)/);
+ if(g){var f=frac(g[1])||g[1].trim();return t.replace(g[0],'<span style="white-space:nowrap">\u221a<span class="mt-sq">'+f+'</span></span>');}
+ return frac(t)||t;}
+function run(){var os=document.querySelectorAll('.opt');for(var i=0;i<os.length;i++){var el=os[i];
+ if(el.dataset.mt)continue;var sp=el.querySelector('span:not(.l)');if(!sp)continue;
+ var raw=sp.textContent||'';if(raw.indexOf('\u00f7')<0&&raw.indexOf('\u221a')<0)continue;
+ el.dataset.mt='1';var out=conv(raw);if(out!==raw)sp.innerHTML=out;}}
+window.addEventListener('DOMContentLoaded',run);
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(run,400);
+})();
 </script>
 </body>
 </html>
