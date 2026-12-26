@@ -29,7 +29,7 @@ canvas#cv{display:block;width:960px;height:540px}
 .side.r .hp .txt{color:#1a0505}
 #roundInfo>*:not(#chName):not(#qNum){display:none!important}
 #pName,#eName{z-index:1!important;position:relative}
-#roundInfo{position:relative;z-index:26;background:#0a100d!important;padding:2px 24px 2px 96px;border-radius:8px;box-shadow:0 0 0 1px #1d2f26;text-align:center;min-width:250px}
+#roundInfo{position:relative;z-index:26;background:#0a100d!important;padding:3px 22px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #1d2f26;text-align:center;min-width:170px}
 #roundInfo .ch{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--acc)}
 #roundInfo .qn{font-size:10.5px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
 
@@ -182,7 +182,7 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 </style>
 <style id="STICKYBTN">
 #card{display:flex!important;flex-direction:column!important;overflow:hidden!important;}
-#tip{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;}
+#tip{flex:1 1 auto!important;min-height:0!important;max-height:168px!important;overflow-y:auto!important;padding-bottom:4px!important}
 #tip{padding-bottom:44px!important;}
 #nextRow{flex:0 0 auto!important;position:sticky!important;bottom:0!important;z-index:6;
  background:#0a100d;padding-top:10px;}
@@ -195,7 +195,7 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #nextRow{position:sticky;bottom:0;background:#0d1512!important;box-shadow:0 -10px 14px -8px #0d1512;z-index:5}
 </style>
 <style id="CARDFINAL">
-#card{top:172px!important;bottom:auto!important;height:356px!important;max-height:356px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#card{top:150px!important;bottom:auto!important;height:382px!important;max-height:382px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
 #qOpts{flex:0 0 auto!important}
 #tip{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;overflow-y:auto!important;padding-bottom:6px!important}
 #nextRow{flex:0 0 auto!important;position:static!important;margin:6px 0 0 0!important;padding:6px 0 0 0!important;min-height:44px!important;background:transparent!important;box-shadow:none!important;text-align:right!important;order:99}
