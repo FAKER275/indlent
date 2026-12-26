@@ -4,12 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>知识行动 · 干员对抗答题</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0f0c">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05070a;overflow:hidden;
@@ -183,6 +177,23 @@ body:has(#lyMenu.show) #topbar,body:has(#lyOver.show) #topbar,body:has(#lyClear.
 #qText,#qt,#tc{font-size:17px!important;}
 button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 }
+</style>
+<style id="CARDFIX">
+
+#tip::-webkit-scrollbar{width:6px}#tip::-webkit-scrollbar-thumb{background:#2b4a3a;border-radius:3px}
+@media (min-height:700px){#tip{max-height:272px!important}}
+</style>
+<style id="CARDFIX2">
+#card{top:170px!important;bottom:auto!important;max-height:358px!important;overflow-y:auto!important;overscroll-behavior:contain;}
+#card::-webkit-scrollbar{width:6px}#card::-webkit-scrollbar-thumb{background:#2b4a3a;border-radius:3px}
+#tip{max-height:none!important;overflow:visible!important;}
+</style>
+<style id="STICKYBTN">
+#card{display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+#tip{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;}
+#tip{padding-bottom:44px!important;}
+#nextRow{flex:0 0 auto!important;position:sticky!important;bottom:0!important;z-index:6;
+ background:linear-gradient(180deg,rgba(10,16,13,0),rgba(10,16,13,.92) 38%);padding-top:10px;}
 </style>
 </head>
 <body>
@@ -1319,6 +1330,5 @@ w.style.top=(por?0:((window.innerHeight-540*s2)/2))+'px';
 document.documentElement.style.background='#0a0f0c';}
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,120)});fit();})();
 </script>
-<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
