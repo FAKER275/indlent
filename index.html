@@ -668170,12 +668170,13 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
         if(!(CHAPTERS[i]&&CHAPTERS[i].boss)){
           var bk=/管理会计/.test(nm)?MA:(/统计/.test(nm)?ST:AU);
           var need=39-qList.length;
-          bk.filter(function(x){return (x.t||'mc')==='mc'&&x.pool!=='extra'&&qList.indexOf(x)<0;}).slice(0,need).forEach(function(x){qList.push(x);});
+          bk.filter(function(x){return (x.t||'mc')==='mc'&&!x.essay&&x.pool!=='extra'&&qList.indexOf(x)<0;}).slice(0,need).forEach(function(x){qList.push(x);});
         }
       }
     }catch(e){}
     return r; };
-})();
+})()
+
 
 ;/* ===== 剩余 16 道静态数值题参数化：原地替换 MA/ST 中的静态对象（化为每次加载重抽） =====
    覆盖：MA[30..33]、MA[81..85]、ST[30]、ST[31]、ST[116]、ST[117]、ST[121]、ST[122]、ST[151] */
@@ -668364,7 +668365,7 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
     /* 答案硬约束在 90–300：越界就重抽 σ/Δ */
     var d, sg, raw, n, guard = 0;
     do {
-      d = ri(1, 2); sg = ri(5, 8) * d; raw = Math.pow(1.96 * sg / d, 2); n = Math.ceil(raw);
+      d = ri(1, 4); sg = Math.round((ri(50, 86) / 10) * d); raw = Math.pow(1.96 * sg / d, 2); n = Math.ceil(raw);
       guard++;
     } while ((n < 90 || n > 300) && guard < 40);
     return mk('用 95%（z=1.96）置信水平估计总体均值，要求允许误差不超过 ' + d + '，已知总体标准差 σ=' + sg + '。所需样本量至少为（　）',
