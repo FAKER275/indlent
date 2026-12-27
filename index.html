@@ -200,7 +200,7 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #modPanel{opacity:.92}
 </style>
 <style id="HIDECALC">#btnCalc{display:none!important}</style>
-<style id="BTNFIX">#tip{max-height:150px!important;overflow-y:auto!important}#nextRow{flex:0 0 46px!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important}</style>
+<style id="BTNFIX">#tip{max-height:150px!important;overflow-y:auto!important}#nextRow{flex:0 0 auto!important;margin-top:8px!important;align-items:flex-end;justify-content:flex-end}#nextRow.on{display:flex!important}#nextRow:not(.on){display:none!important}</style>
 <style id="MULTISTYLE">.opt.sel{outline:2px solid #6EE7A8!important;background:rgba(110,231,168,.12)!important}.opt{position:relative}.opt.sel::after{content:'☑';position:absolute;right:10px;top:8px;color:#6EE7A8;font-size:14px}.opt:not(.sel)::after{content:'☐';position:absolute;right:10px;top:8px;color:#41564c;font-size:14px}</style>
 </head>
 <body>
@@ -1739,11 +1739,13 @@ function bind(){
   });
  }
  if(!document.getElementById('mSubmit')){
-  var row=document.getElementById('nextRow');if(!row)return;
+  var host=document.getElementById('card');if(!host)return;
+  var wrap=document.getElementById('mSubmitWrap');
+  if(!wrap){wrap=document.createElement('div');wrap.id='mSubmitWrap';wrap.style.cssText='position:absolute;right:16px;bottom:8px;z-index:9';host.appendChild(wrap);}
   var b=document.createElement('button');b.id='mSubmit';b.className='btn';b.style.marginRight='10px';
   b.textContent='提交答案（已选 0 项）';
   b.onclick=function(){if(sel.length)score(q);};
-  row.insertBefore(b,row.firstChild);
+  wrap.appendChild(b);
  }
 }
 setInterval(bind,300);
@@ -1760,7 +1762,9 @@ window.__multiResult=function(q,correct,sel){
  waitingNext=true;qi++;try{closeAndNext();}catch(e){try{askQuestion();}catch(e2){}}};}}catch(e){}
  setTimeout(function(){var tip=document.getElementById('tip');
  if(tip){var _nm=(q.ans||[q.a]).map(function(i){return 'ABCD'[i];}).join('、');tip.innerHTML=tip.innerHTML.replace(/正确答案：[^<]*/,'正确答案：'+_nm);}
- if(tip){/*stripWrongForAns*/
+ if(tip){/*hideOxBlock: 多选不用单选的逐项错因*/
+tip.innerHTML=tip.innerHTML.replace(/<div style="margin-top:7px[\s\S]*?逐项错因[\s\S]*?<\/div>/g,'');
+
 var html=tip.innerHTML.replace(/— 与考点「[^」]*」不符/g,'');
 (q.ans||[q.a]).forEach(function(i){var L='ABCD';var re2=new RegExp('('+L[i]+'\\.[^<]*?)— 与考点[^<]*','g');html=html.replace(re2,'$1');});
 tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').replace(/\u2717 /g,'\u00b7 ').replace(/\uff08\u6b63\u786e\uff09/g,'');} var L='ABCD';var names=ans.map(function(i){return L[i];}).join('、'); if(tip){tip.innerHTML='<div style="margin:6px 0;padding:6px 9px;border-left:3px solid #6EE7A8;background:rgba(110,231,168,.08);color:#bfe9d4">本题为多选题：正确项是 <b>'+names+'</b>，需全部选中且不多选才判对。'+(correct?'（你选对了）':'（你漏选或多选了）')+'</div>'+tip.innerHTML;} document.querySelectorAll('.opt').forEach(function(el,idx){if(ans.indexOf(idx)>=0){el.style.borderColor='#6EE7A8';el.style.background='rgba(110,231,168,.07)';}}); },60);
