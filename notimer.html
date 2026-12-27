@@ -1200,7 +1200,17 @@ function startChapter(i){
   } else {
     if(!CALCONLY) poolFrom=ch.bank;
   }
-  qList=shuffle(poolFrom.slice()).slice(0, Math.min(n, poolFrom.length));
+  /* 普通模式按 15单选/5判断/5多选/9计算 = 34 题配额抽取；模块池与错题本保持原逻辑 */
+  if(!CALCONLY && !MEMO){
+    var _q=[['mc',15],['tf',5],['multi',5],['calc',9]], _sel=[];
+    var _pool=shuffle(poolFrom.slice());
+    _q.forEach(function(p){ _pool.filter(function(x){return (x.t||'mc')===p[0] && !x._picked;}).slice(0,p[1]).forEach(function(x){x._picked=true;_sel.push(x);}); });
+    if(_sel.length<34){ _pool.filter(function(x){return !x._picked;}).slice(0,34-_sel.length).forEach(function(x){_sel.push(x);}); }
+    _pool.forEach(function(x){ x._picked=false; });
+    qList=shuffle(_sel);
+  } else {
+    qList=shuffle(poolFrom.slice()).slice(0, Math.min(n, poolFrom.length));
+  }
   qList.forEach(function(q){ q._recy=0; });
   qi=0;
   scoreBase=score;
@@ -1863,6 +1873,19 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
     var q=(typeof activeQ!=='undefined'&&activeQ)?activeQ:(typeof qList!=='undefined'&&qList[qi]);
     var h=build(q);if(!h)return;
     var d=document.createElement('div');d.className='calc-exp';d.innerHTML=h;tip.appendChild(d);
+    var _dedupe=function(){
+      try{
+        var kids=tip.querySelectorAll('div');
+        for(var i=0;i<kids.length;i++){var tx=(kids[i].textContent||'').trim();
+          if(kids[i].className==='calc-exp')continue;
+          if(/^[\u2713\u2717]/.test(tx))kids[i].style.display='none';
+          if(tx.indexOf('逐项错因')===0)kids[i].style.display='none';
+        }
+      }catch(e){}
+    };
+    _dedupe();setTimeout(_dedupe,200);setTimeout(_dedupe,600);setTimeout(_dedupe,1200);
+    d.style.maxHeight='118px';d.style.overflowY='auto';d.style.overflowX='hidden';d.style.paddingRight='4px';
+    tip.style.overflowX='hidden';
   }
   function watch(){
     var tip=document.getElementById('tip');if(!tip)return setTimeout(watch,300);
