@@ -1717,25 +1717,36 @@ window.__rebucket=run;
 })();
 </script>
 <script id="MULTIUI">
-/*MULTIUI 多选交互：点选切换、提交后按集合完全一致判分*/
 (function(){
-var sel=[];
-function bind(){var q=(typeof activeQ!=='undefined')?activeQ:null;if(!q||q.t!=='multi')return;
- var os=document.querySelectorAll('.opt');
- os.forEach(function(el,i){if(el.dataset.mb)return;el.dataset.mb='1';
-  el.onclick=function(){var k=sel.indexOf(i);if(k>=0){sel.splice(k,1);el.classList.remove('sel');}
-   else{sel.push(i);el.classList.add('sel');}
-   var b=document.getElementById('btnNextQ');if(b)b.textContent=sel.length?('提交答案（已选 '+sel.length+' 项）'):'请选择全部正确项';
-   var nr=document.getElementById('nextRow');if(nr)nr.classList.add('on');};});
- var btn=document.getElementById('btnNextQ');
- if(btn){btn.textContent='请选择全部正确项';
-  btn.onclick=function(){var ans=(q.ans||[q.a]).slice().sort().join(',');var got=sel.slice().sort().join(',');
-   var correct=(ans===got);
-   if(window.__multiResult){window.__multiResult(q,correct,sel.slice());}
-   sel=[];};}
+var sel=[],boundQ=null,scoredQ=null;
+function clearBtn(){var b=document.getElementById('mSubmit');if(b)b.remove();}
+function score(q){
+ var ans=(q.ans||[q.a]).slice().sort().join(','),got=sel.slice().sort().join(',');
+ if(window.__multiResult)window.__multiResult(q,ans===got,sel.slice());
+ scoredQ=q;sel=[];clearBtn();
 }
-window.addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){sel=[];setTimeout(bind,30);}).observe(document.body,{childList:true,subtree:true});});
-setInterval(bind,500);
+function bind(){
+ var q=(typeof activeQ!=='undefined')?activeQ:null;
+ if(!q||q.t!=='multi'){clearBtn();boundQ=null;return;}
+ if(q===scoredQ)return;
+ var os=document.querySelectorAll('.opt');
+ if(q!==boundQ){
+  boundQ=q;sel=[];
+  os.forEach(function(el,i){el.dataset.mb='1';
+   el.onclick=function(){var k=sel.indexOf(i);
+    if(k>=0){sel.splice(k,1);el.classList.remove('sel');}else{sel.push(i);el.classList.add('sel');}
+    var sb=document.getElementById('mSubmit');if(sb)sb.textContent='提交答案（已选 '+sel.length+' 项）';};
+  });
+ }
+ if(!document.getElementById('mSubmit')){
+  var row=document.getElementById('nextRow');if(!row)return;
+  var b=document.createElement('button');b.id='mSubmit';b.className='btn';b.style.marginRight='10px';
+  b.textContent='提交答案（已选 0 项）';
+  b.onclick=function(){if(sel.length)score(q);};
+  row.insertBefore(b,row.firstChild);
+ }
+}
+setInterval(bind,300);
 })();
 </script>
 <script id="MULTIRESULT">
