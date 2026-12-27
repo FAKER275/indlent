@@ -668453,6 +668453,21 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
  window.addEventListener('resize',sync);setTimeout(sync,500);setTimeout(sync,1200);setTimeout(sync,2500);})();
 </script>
+<script>/* 科目纯净修复：把错放进统计库的管会/审计题移回本科目 */
+(function(){function fix(){
+ try{
+  var moved=0;
+  for(var i=ST.length-1;i>=0;i--){var q=ST[i];var s=String(q.q||'')+' '+String(q.e||'');
+    if(/变动成本法|固定性制造费用|全部成本法|保本点|保本量|贡献毛益/.test(s)){ST.splice(i,1);MA.push(q);moved++;}
+    else if(/审计机关|审计人员|被审计单位|审计证据|审计程序/.test(s)){ST.splice(i,1);AU.push(q);moved++;}
+  }
+  if(moved&&window.console)console.log('科目修正',moved);
+ }catch(e){}
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ window.addEventListener('load',function(){setTimeout(fix,300);});
+})();
+</script>
 </body>
 
 
