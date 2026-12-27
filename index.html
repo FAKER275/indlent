@@ -2199,7 +2199,7 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
     if(!q||q.t!=='calc')return '';
     try{var _tp=document.getElementById('tip');if(_tp&&!/造成|正确答案|得分|判分/.test(_tp.textContent||''))return '';}catch(e){}
     var _et=String(q.e||'');if(_et.indexOf("口诀")>=0)return '';  /*有口诀的题用自己的解析，其余统一编号版*/
-    var h='<div style="margin-top:8px;padding:8px 10px;border-left:3px solid #ffe08a;background:rgba(255,224,138,.07);color:#f0e6c8;font-size:13px;line-height:1.8">';
+    var h='<div style="margin-top:8px;padding:8px 10px;border-left:3px solid #ffe08a;background:rgba(255,224,138,.07);color:#f0e6c8;font-size:12px;line-height:1.55">';
     h+='<b style="color:#ffe08a">精简解析</b><br>';
     var KOJ={'保本点（量/额/作业率）':['本量利基本式：利润＝(单价−单位变动成本)×销量−固定成本，令利润为 0。','保本量＝固定成本÷单位贡献毛益；保本额＝固定成本÷贡献毛益率，两个分母不能混。','单价减单变得贡献毛益，固定成本除它得保本量；要额就把量乘单价，或用贡献毛益率除固定成本。','本题求的是保本量（或保本额），所以先算单位贡献毛益，再按对应分母除固定成本。'],
       '组中值与加权平均':['分组资料用组中值作各组代表值，再按频数加权。','组中值＝(上限＋下限)÷2；加权平均＝Σ(组中值×次数)÷Σ次数。','组中值代表组，次数当权数；先乘后加再除总次数。','本题求加权平均数，所以先把三组化组中值，再乘各自次数求和，最后除以总人数。']};
@@ -2260,7 +2260,7 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
       if(/^[\u2713\u2717]/.test(t))kids[i].style.display='none';
       if(t.indexOf('逐项错因')===0)kids[i].style.display='none';
     }
-    tip.style.maxHeight='none';tip.style.overflowY='visible';tip.style.overflowX='hidden';tip.style.paddingBottom='10px';
+    tip.style.maxHeight='252px';tip.style.overflowY='auto';tip.style.overflowX='hidden';tip.style.paddingBottom='8px';
     var _c=document.getElementById('card');
     if(_c){_c.style.height='auto';_c.style.minHeight='356px';_c.style.overflow='visible';}
     var _s=document.getElementById('stage');if(_s){_s.style.overflow='visible';}
