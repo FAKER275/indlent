@@ -1260,7 +1260,7 @@ function startChapter(i){
     if(!CALCONLY) poolFrom=ch.bank;
   }
   /* 普通模式按 15单选/5判断/5多选/9计算 = 34 题配额抽取；模块池与错题本保持原逻辑 */
-  if(!CALCONLY && !MEMO){
+  if(!CALCONLY && !MEMO && !ch.boss){
     var _q=[['mc',15],['tf',5],['multi',5],['calc',9]], _sel=[];
     var _pool=shuffle(poolFrom.slice());
     _q.forEach(function(p){ _pool.filter(function(x){return (x.t||'mc')===p[0] && !x._picked;}).slice(0,p[1]).forEach(function(x){x._picked=true;_sel.push(x);}); });
