@@ -1742,7 +1742,8 @@ setInterval(bind,500);
 window.__multiResult=function(q,correct,sel){
  var ans=(q.ans||[q.a]).slice();
  if(correct){ pick(ans[0]); }
- else { var wrong=0;for(var i=0;i<q.o.length;i++){if(ans.indexOf(i)<0){wrong=i;break;}} pick(wrong); }
+ else { var wrong=-1;for(var i=0;i<q.o.length;i++){if(ans.indexOf(i)<0){wrong=i;break;}}
+  pick(wrong<0?q.o.length:wrong); }
  setTimeout(function(){var tip=document.getElementById('tip');
  if(tip){var _nm=(q.ans||[q.a]).map(function(i){return 'ABCD'[i];}).join('、');tip.innerHTML=tip.innerHTML.replace(/正确答案：[^<]*/,'正确答案：'+_nm);}
  if(tip){tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').replace(/\u2717 /g,'\u00b7 ').replace(/\uff08\u6b63\u786e\uff09/g,'');} var L='ABCD';var names=ans.map(function(i){return L[i];}).join('、'); if(tip){tip.innerHTML='<div style="margin:6px 0;padding:6px 9px;border-left:3px solid #6EE7A8;background:rgba(110,231,168,.08);color:#bfe9d4">本题为多选题：正确项是 <b>'+names+'</b>，需全部选中且不多选才判对。'+(correct?'（你选对了）':'（你漏选或多选了）')+'</div>'+tip.innerHTML;} document.querySelectorAll('.opt').forEach(function(el,idx){if(ans.indexOf(idx)>=0){el.style.borderColor='#6EE7A8';el.style.background='rgba(110,231,168,.07)';}}); },60);
