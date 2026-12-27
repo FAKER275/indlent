@@ -668477,7 +668477,7 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
     +'②规则：先写公式，再把题干数字逐项代入，分子分母口径必须与题干一致。<br>'
     +'③口诀：'+(function(k){k=String(k||'');if(k.indexOf('参数估计')>=0||k.indexOf('样本量')>=0)return 'z 乘 σ 除允许误差，平方之后再进位';if(k.indexOf('因素分析')>=0)return '算谁的影响，前面因素改报告期，后面因素用基期';if(k.indexOf('离散系数')>=0)return '标准差除均值，哪个小哪个稳';if(k.indexOf('保本')>=0)return '单价减单变得贡献毛益，固定成本除它是保本量';return '先定公式再代数，分子分母各归位';})(q.k)+'<br>'
     +'④本题求的是「'+(q.k||'目标值')+'」，所以按公式取对应分子与分母。<br>'
-    +'⑤代入算式：题干数字 '+(String(q.q).match(/\d[\d\.]{1,6}/g)||['（无）']).slice(0,3).join('、')+' 代入公式 → 得 '+String(q.o[q.a])+'<br>'
+    +'⑤'+(function(ans,qq){var hasNum=/[0-9０-９=＝]/.test(String(ans));var qn=(String(qq).match(/\d[\d\.]{1,6}/g)||[]);if(hasNum&&qn.length){return '代入算式：题干数字 '+qn.slice(0,3).join('、')+' 代入 → 得 '+String(ans);}return '正确项：'+String(ans);})(q.o[q.a],q.q)+'<br>'
     +'⑥所以选 '+L[q.a]+'。<br>'
     +'⑦错项口径：'+(wrong.join('；')||'与正确项口径不同。')+(__orig.length>12?'<br>【原解析】'+__orig:'');
  });
