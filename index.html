@@ -510,8 +510,8 @@ for(var i=ST.length-1;i>=0;i--){if(aud.test(ST[i].k||'')){AU.push(ST.splice(i,1)
 (function(){
 function launch(pool,name){poolFrom=pool;CALCONLY=true;MODE='normal';if(window.__setModName)window.__setModName(name||'专项');var bs=[].slice.call(document.querySelectorAll('button'));
 var b=bs.filter(function(x){return x.textContent.replace(/\s/g,'').indexOf('出战')>=0;})[0];if(b)b.click();}
-var KMA=['成本性态与三类成本','混合成本与分解（含高低点法）','变动成本法与完全成本法','贡献毛益三种形式','保本点（量/额/作业率）','保利点与目标利润','安全边际','相关成本与无关成本','亏损产品是否停产','自制还是外购','约束资源最优安排','特殊订单决策','差量分析法','存货决策（EOQ）','标准成本差异','边际成本','内部转移价格','长期投资决策方法'];
-var KST=['离散系数','点估计与区间估计','样本量确定','统计指数与指数体系','因素分析','指数体系与因素分析','组中值与加权平均','方差分析'];
+var KMA=['成本性态与三类成本','混合成本与分解（含高低点法）','变动成本法与完全成本法','贡献毛益三种形式','保本点（量/额/作业率）','保利点与目标利润','安全边际','相关成本与无关成本','亏损产品是否停产','自制还是外购','约束资源最优安排','特殊订单决策','差量分析法','存货决策（EOQ）','标准成本差异','剩余收益','边际成本','内部转移价格','长期投资决策方法'];
+var KST=['离散系数','点估计与区间估计','样本量确定','统计指数与指数体系','因素分析','指数体系与因素分析','组中值与加权平均','方差分析','时间序列','离散程度'];
 function pickByK(banks,keys){var out=[];banks.forEach(function(b){b.forEach(function(x){if(x.t==='calc'&&keys.indexOf(x.k)>=0)out.push(x);});});return out;}
 function calcMA(){return pickByK([MA,ST,AU],KMA);}
 function calcST(){return pickByK([MA,ST,AU],KST);}
@@ -1670,6 +1670,11 @@ function inferK(q){var t=q.q||'';
  if(/指数|因素分析|连环替代/.test(t))return '因素分析';
  if(/保本|保利|安全边际|贡献毛益/.test(t))return '保本点（量/额/作业率）';
  if(/高低点|混合成本/.test(t))return '混合成本与分解（含高低点法）';
+ if(/剩余收益/.test(t))return '剩余收益';
+ if(/经济订货批量|EOQ/.test(t))return '存货决策（EOQ）';
+ if(/平均增长率|平均发展速度/.test(t))return '时间序列';
+ if(/样本标准差|标准差/.test(t))return '离散程度';
+ if(/中央银行|应上缴|中央财政/.test(t))return '中央银行应上缴';
  return null;}
 function run(){var all=[].concat(MA,ST,AU);all.forEach(function(q){if(!q.k||q.k==='计算题·公式'){var k=inferK(q);if(k)q.k=k;}});MA.length=0;ST.length=0;AU.length=0;
  all.forEach(function(q){var k=q.k||'';
