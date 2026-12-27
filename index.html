@@ -122718,18 +122718,7 @@ function beep(f,d,t,v){
 
 
 
-function shuffle(a){
-  function sh(arr){ for(let i=arr.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
-  if(a && !Array.isArray(a) && typeof a==='object' && Array.isArray(a.o) && typeof a.a==='number'){
-    const idx=sh(a.o.map(function(_,i){return i;}));
-    const no=idx.map(function(i){return a.o[i];});
-    const na=idx.indexOf(a.a);
-    if(Array.isArray(a.ox)) a.ox=idx.map(function(i){return a.ox[i];});
-    a.o=no; a.a=(na<0?0:na);
-    return a;
-  }
-  return sh(a);
-}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
 
 
