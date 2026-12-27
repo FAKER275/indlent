@@ -523,7 +523,7 @@ function build(){if(document.getElementById('modPanel'))return;
    ['离散系数',function(){launch(sub(ST,'离散系数'));}],['组中值',function(){launch(sub(ST,'组中值与加权平均'));}]];
  items.forEach(function(it){var b=document.createElement('button');b.className='btn ghost';b.textContent=it[0];
   b.style.fontSize='12px';b.onclick=it[1];box.appendChild(b);});
- document.body.appendChild(box);
+ box.style.position='fixed';box.style.right='12px';box.style.bottom='58px';document.body.appendChild(box);
  window.__panel=box;} 
 window.addEventListener('DOMContentLoaded',build);setTimeout(build,600);
 })();
