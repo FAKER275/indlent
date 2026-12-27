@@ -1965,7 +1965,10 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
       if(/^[\u2713\u2717]/.test(t))kids[i].style.display='none';
       if(t.indexOf('逐项错因')===0)kids[i].style.display='none';
     }
-    tip.style.maxHeight='196px';tip.style.overflowY='auto';tip.style.overflowX='hidden';tip.style.paddingBottom='10px';
+    tip.style.maxHeight='none';tip.style.overflowY='visible';tip.style.overflowX='hidden';tip.style.paddingBottom='10px';
+    var _c=document.getElementById('card');
+    if(_c){_c.style.height='auto';_c.style.minHeight='356px';_c.style.overflow='visible';}
+    var _s=document.getElementById('stage');if(_s){_s.style.overflow='visible';}
   }
   function boot(){var tip=document.getElementById('tip');if(!tip)return setTimeout(boot,400);
     new MutationObserver(function(){tidy();}).observe(tip,{childList:true,subtree:true});
