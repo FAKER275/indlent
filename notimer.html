@@ -502,19 +502,7 @@ M('绩效审计 3E','绩效审计关注的内容包括（　）',['经济性','�
 M('审计计划的组成','总体审计策略与具体审计计划通常包括（　）',['确定审计范围','明确审计方向','安排审计资源','确定企业下一年度销售目标'],0,'审计计划围绕范围、方向、资源与时间安排展开；企业销售目标不属于审计计划内容。');
 M('内部控制要素','内部控制通常包括的要素有（　）',['控制环境','风险评估过程','信息系统与沟通','控制活动'],0,'内部控制五要素还包括对控制的监督；前四项均为其组成部分。');
 })();
-/*SPLITMOD 计算专项按学科拆分 + 多选/判断专项按钮*/
-(function(){
-function startWith(pool){poolFrom=pool;CALCONLY=true;MODE='normal';var bs=[].slice.call(document.querySelectorAll('button'));
-var b=bs.filter(function(x){return x.textContent.replace(/\s/g,'').indexOf('出战')>=0;})[0];if(b)b.click();}
-function add(name,fn){var ref=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.replace(/\s/g,'')==='计算专项';})[0];
-if(!ref)return;var b=document.createElement('button');b.className='btn ghost';b.textContent=name;b.onclick=fn;ref.parentNode.insertBefore(b,ref);}
-window.addEventListener('DOMContentLoaded',function(){
- add('管会计算',function(){startWith(MA.filter(function(x){return x.t==='calc';}));});
- add('统计计算',function(){startWith(ST.filter(function(x){return x.t==='calc';}));});
- add('多选专项',function(){startWith(ST.filter(function(x){return x.t==='multi';}).concat(AU.filter(function(x){return x.t==='multi';})));});
- add('判断专项',function(){startWith(ST.filter(function(x){return x.t==='tf';}).concat(AU.filter(function(x){return x.t==='tf';})));});
-});
-})();
+/*SPLITMOD 已移除：与 MODPANEL 重复建同名按钮，导致“统计计算”绑到管会池*/
 /*AUDFIX 审计类题目归入 AU，不混入统计学*/
 (function(){var aud=/审计|绩效|内控|内部控制|3E/;
 for(var i=ST.length-1;i>=0;i--){if(aud.test(ST[i].k||'')){AU.push(ST.splice(i,1)[0]);}}})();
@@ -1138,7 +1126,8 @@ function startChapter(i){
   chIdx=i; ch=CHAPTERS[i];
   const n = ch.boss ? 24 : 20;
   if(CALCONLY){
-poolFrom=null; /* 旧混合池已删除：计算专项改为按学科各自成池 */
+    /* 保留模块入口（launch/startWith）传入的 poolFrom；未传时才回退到本章题库 */
+    if(!poolFrom || !poolFrom.length){ console.warn('[CALCONLY] 模块池为空，已回退本章题库'); poolFrom = ch.bank.slice(); }
   } else if(MEMO && SAVE.wrong.length){
     poolFrom=SAVE.wrong;
   } else {
