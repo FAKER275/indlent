@@ -1329,7 +1329,13 @@ var wi=0;
 for(var i=0;i<q.o.length;i++){if(i===q.a)continue;var t=String(q.o[i]);var r=(q.ox&&q.ox[i])||(o&&o[wi]);
  if(!r){var bc=bestConcept(t);
   if(bc){r='这一项讲的是「'+bc.c+'」——'+bc.d+'；它答的不是上面那个界定。';}
-  else{var nc=nearConcept(t);if(nc){r='这一项描述得更接近「'+nc.c+'」——'+nc.d+'；本题要的是上面那个界定。';}else if(/一定|都|只|任何|必须|只能/.test(t)){r='这一项把条件绝对化了：「'+t.slice(0,14)+'…」，本题要的是上面那个界定。';}else{r='这一项换了个衡量口径：「'+t.slice(0,16)+'…」，不是本题要的那个界定。';}}
+  else{var nc=nearConcept(t);if(nc){r='这一项描述得更接近「'+nc.c+'」——'+nc.d+'；本题要的是上面那个界定。';}else if(/一定|都|只|任何|必须|只能/.test(t)){r='这一项把条件绝对化了：「'+t.slice(0,14)+'…」，本题要的是上面那个界定。';}else{var _n=function(s){var m=String(s).match(/(\d+(?:\.\d+)?)\s*万?元\s*$/)||String(s).match(/=\s*(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):null;};
+var _a=_n(q.o[q.a]),_b=_n(t);
+if(_a!==null&&_b!==null&&_b!==_a){r='数值对不上：正确答案算得 '+_a+'，本项算得 '+_b+'，差 '+Math.abs(_a-_b).toFixed(2)+'——口径或替代／代入顺序不同，按正确步骤重算一遍。';}
+else{var _c=String(q.o[q.a]),_w=String(t),p=0;while(p<_c.length&&p<_w.length&&_c[p]===_w[p])p++;var s1=_c.length,e1=_w.length;while(e1>p&&s1>p&&_c[s1-1]===_w[e1-1]){s1--;e1--;}
+var _co=_c.slice(p,s1)||'（无）',_wo=_w.slice(p,e1)||'（无）';
+if(_co!==_wo&&(_co.length<18&&_wo.length<18)){r='算式对不上：正确项这里用「'+_co+'」，本项用「'+_wo+'」——两者不能互换，按公式的标准写法核对一遍（对照上面的解析）。';}
+else{r='这一项与正确项在口径上不同：「'+_w.slice(0,16)+'…」，本题要的是正确项那个写法。';}}}}
  }
  h+='· '+L[i]+'：'+r+'<br>';wi++;}
 return h+'</div>';}
