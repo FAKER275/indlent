@@ -202,6 +202,17 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 <style id="HIDECALC">#btnCalc{display:none!important}</style>
 <style id="BTNFIX">#tip{max-height:150px!important;overflow-y:auto!important}#nextRow{flex:0 0 auto!important;margin-top:8px!important;align-items:flex-end;justify-content:flex-end}#nextRow.on{display:flex!important}#nextRow:not(.on){display:none!important}</style>
 <style id="MULTISTYLE">.opt.sel{outline:2px solid #6EE7A8!important;background:rgba(110,231,168,.12)!important}.opt{position:relative}.opt.sel::after{content:'☑';position:absolute;right:10px;top:8px;color:#6EE7A8;font-size:14px}.opt:not(.sel)::after{content:'☐';position:absolute;right:10px;top:8px;color:#41564c;font-size:14px}</style>
+<style id="SPACING">
+/* 版式留白（不改画布、不改卡片硬高度）：只放大间距与行高 */
+#card{padding:18px 20px !important;}
+#qText,#qStem{line-height:1.85 !important;margin-bottom:10px !important;}
+#qOpts{gap:11px !important;}
+#qOpts>*{padding:12px 14px !important;}
+#tip{padding:11px 13px !important;line-height:1.9 !important;}
+#modPanel{gap:7px !important;}
+#modPanel button,#modPanel a{padding:8px 12px !important;}
+#nextRow{margin-top:10px !important;gap:10px !important;}
+</style>
 </head>
 <body>
 <div id="ROTATEHINT"><div style="font-size:38px">↻</div>请横过手机游玩<br><span style="color:#6e8579;font-size:13px">点下面按钮可自动全屏横屏</span><button id="rotBtn" style="margin-top:16px;padding:12px 26px;border-radius:10px;border:1px solid #7cf7c4;background:#12291e;color:#7cf7c4;font-size:16px">进入横屏全屏</button></div><script>document.addEventListener("click",function(e){if(!e.target||e.target.id!=="rotBtn")return;var d=document.documentElement;try{(d.requestFullscreen?d.requestFullscreen():d.webkitRequestFullscreen&&d.webkitRequestFullscreen());}catch(_){ }setTimeout(function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(_){ }var h=document.getElementById("ROTATEHINT");if(h)h.style.display="none";if(typeof fit==="function")fit();else window.dispatchEvent(new Event("resize"));},260);});</script>
