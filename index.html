@@ -127750,7 +127750,7 @@ var K_MA=["成本性态与三类成本", "变动成本法与完全成本法", "�
 
 
 
-MA.forEach(function(x,i){x.k=K_MA[i];});
+MA.forEach(function(x,i){if(x.essay){x.k='简答论述';return;}x.k=K_MA[i];});
 
 
 
@@ -128046,7 +128046,7 @@ MA.forEach(function(x,i){x.k=K_MA[i];});
 
 
 
-ST.forEach(function(x,i){x.k=K_ST[i];});
+ST.forEach(function(x,i){if(x.essay){x.k='简答论述';return;}x.k=K_ST[i];});
 
 
 
@@ -128342,7 +128342,7 @@ ST.forEach(function(x,i){x.k=K_ST[i];});
 
 
 
-AU.forEach(function(x,i){x.k=K_AU[i];});
+AU.forEach(function(x,i){if(x.essay){x.k='简答论述';return;}x.k=K_AU[i];});
 
 
 
