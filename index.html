@@ -165342,7 +165342,7 @@ var zs=[[1.645,'90%'],[1.96,'95%'],[2.58,'99%']];var zi=ri(0,2);var z=zs[zi][0],
 
 
 
-var sg=ri(8,25),d=ri(2,6);var n0=Math.pow(z*sg/d,2),n=Math.ceil(n0);
+var d=ri(2,6),sg=d*ri(5,6),n0=Math.pow(z*sg/d,2),n=Math.ceil(n0);while(n<90||n>300){sg=d*ri(5,6);n0=Math.pow(z*sg/d,2);n=Math.ceil(n0);}
 
 
 
