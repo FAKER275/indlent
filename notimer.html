@@ -199,6 +199,7 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #qText{display:inline!important}
 #modPanel{opacity:.92}
 </style>
+<style id="HIDECALC">#btnCalc{display:none!important}</style>
 <style id="NOTIMERCSS">#timer{display:none!important}</style>
 </head>
 <body>
@@ -1137,7 +1138,7 @@ function startChapter(i){
   chIdx=i; ch=CHAPTERS[i];
   const n = ch.boss ? 24 : 20;
   if(CALCONLY){
-    poolFrom=[].concat(MA,ST,AU).filter(function(x){ return x.t==='calc' && ['成本性态与三类成本','混合成本与分解（含高低点法）','变动成本法与完全成本法','贡献毛益三种形式','保本点（量/额/作业率）','保利点与目标利润','安全边际','相关成本与无关成本','亏损产品是否停产','自制还是外购','约束资源最优安排','特殊订单决策','差量分析法','离散系数','点估计与区间估计','样本量确定','统计指数与指数体系','因素分析','指数体系与因素分析','组中值与加权平均'].indexOf(x.k)>=0; });
+poolFrom=null; /* 旧混合池已删除：计算专项改为按学科各自成池 */
   } else if(MEMO && SAVE.wrong.length){
     poolFrom=SAVE.wrong;
   } else {
