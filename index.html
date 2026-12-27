@@ -122718,7 +122718,18 @@ function beep(f,d,t,v){
 
 
 
-function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function shuffle(a){
+  function sh(arr){ for(let i=arr.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+  if(a && !Array.isArray(a) && typeof a==='object' && Array.isArray(a.o) && typeof a.a==='number'){
+    const idx=sh(a.o.map(function(_,i){return i;}));
+    const no=idx.map(function(i){return a.o[i];});
+    const na=idx.indexOf(a.a);
+    if(Array.isArray(a.ox)) a.ox=idx.map(function(i){return a.ox[i];});
+    a.o=no; a.a=(na<0?0:na);
+    return a;
+  }
+  return sh(a);
+}
 
 
 
@@ -165342,7 +165353,7 @@ var zs=[[1.645,'90%'],[1.96,'95%'],[2.58,'99%']];var zi=ri(0,2);var z=zs[zi][0],
 
 
 
-var sg=ri(8,25),d=ri(2,6);var n0=Math.pow(z*sg/d,2),n=Math.ceil(n0);
+var d=ri(2,6),sg=d*ri(5,6),n0=Math.pow(z*sg/d,2),n=Math.ceil(n0);while(n<90||n>300){d=ri(2,6);sg=d*ri(5,6);n0=Math.pow(z*sg/d,2);n=Math.ceil(n0);}
 
 
 
@@ -165934,7 +165945,7 @@ ST.push(shuffle({q:'用 '+zt+' 置信水平（z='+z+'）估计总体均值，总
 
 
 
- o:['('+z+'×'+sg+'÷'+d+')²＝'+n0.toFixed(2)+'，取 '+n,'('+z+'×'+sg+'÷'+d+')²＝'+n0.toFixed(2)+'，取 '+Math.floor(n0),''+z+'×'+sg+'÷'+d+'＝'+(z*sg/d).toFixed(2)+'，取 '+Math.round(z*sg/d),''+z+'×'+d+'÷'+sg+'＝'+(z*d/sg).toFixed(2)+'，取 1'],
+ o:['('+z+'×'+sg+'÷'+d+')²＝'+n0.toFixed(2)+'，取 '+n,'('+z+'×'+sg+'÷'+d+')²＝'+n0.toFixed(2)+'，取 '+Math.floor(n0),''+z+'×'+sg+'÷'+d+'＝'+(z*sg/d).toFixed(2)+'，取 '+Math.round(z*sg/d),''+z+'×'+d+'÷'+sg+'＝'+(z*d/sg).toFixed(2)+'，取 1'],ox:[null,'取整方向错：样本量不足则误差达不到要求，必须进位','漏平方：只算到 z·σ/Δ 就取整','分子分母颠倒：写成 z·Δ/σ'],
 
 
 
@@ -589541,7 +589552,7 @@ function run(){var all=[].concat(MA,ST,AU);all.forEach(function(q){if(!q.k||q.k=
 
 
 
-  if(AUD.test(k)){AU.push(q);return;}
+  if(AUD.test(k)||k==='简答论述'){AU.push(q);return;}
 
 
 
