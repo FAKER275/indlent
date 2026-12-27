@@ -193,6 +193,12 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #tip{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;overflow-y:auto!important;padding-bottom:6px!important}
 #nextRow{flex:0 0 auto!important;position:static!important;margin:6px 0 0 0!important;padding:6px 0 0 0!important;min-height:44px!important;background:transparent!important;box-shadow:none!important;text-align:right!important;order:99}
 </style>
+<style id="UIPOLISH">
+#card{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:916px!important;box-sizing:border-box!important;padding:14px 18px 8px 18px!important}
+.qt{display:block!important;overflow:visible!important;word-break:break-word;line-height:1.6!important;margin-bottom:10px!important}
+#qText{display:inline!important}
+#modPanel{opacity:.92}
+</style>
 </head>
 <body>
 <div id="ROTATEHINT"><div style="font-size:38px">↻</div>请横过手机游玩<br><span style="color:#6e8579;font-size:13px">点下面按钮可自动全屏横屏</span><button id="rotBtn" style="margin-top:16px;padding:12px 26px;border-radius:10px;border:1px solid #7cf7c4;background:#12291e;color:#7cf7c4;font-size:16px">进入横屏全屏</button></div><script>document.addEventListener("click",function(e){if(!e.target||e.target.id!=="rotBtn")return;var d=document.documentElement;try{(d.requestFullscreen?d.requestFullscreen():d.webkitRequestFullscreen&&d.webkitRequestFullscreen());}catch(_){ }setTimeout(function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(_){ }var h=document.getElementById("ROTATEHINT");if(h)h.style.display="none";if(typeof fit==="function")fit();else window.dispatchEvent(new Event("resize"));},260);});</script>
