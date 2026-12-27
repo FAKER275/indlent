@@ -668446,6 +668446,14 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
 })();
 
 </script>
+<script>/* 消除干员列表透字：选人界面隐藏并清空答题卡 */
+(function(){function sync(){try{var m=document.getElementById('lyMenu'),c=document.getElementById('card');
+ if(!c)return;var fighting=(typeof state!=='undefined'&&state==='battle');
+ var sel=!!(m&&m.classList.contains('show'));
+ if(sel&&!fighting){c.style.display='none';if(c.innerHTML)c.innerHTML='';}else{c.style.display='';}}catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
+ window.addEventListener('resize',sync);setTimeout(sync,500);setTimeout(sync,1200);setTimeout(sync,2500);})();
+</script>
 </body>
 
 
