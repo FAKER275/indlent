@@ -2231,7 +2231,7 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
           if(kids[i].className==='calc-exp')continue;
           if(/^[\u2713\u2717]/.test(tx))kids[i].style.display='none';
           if(tx.indexOf('逐项错因')===0)kids[i].style.display='none';
-          if(tx.indexOf('精简解析')===0)kids[i].style.display='none';
+          if(tx.indexOf('精简解析')===0&&d.textContent.length>tx.length+20)kids[i].style.display='none';
         }
       }catch(e){}
     };
