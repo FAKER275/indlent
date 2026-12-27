@@ -387698,6 +387698,12 @@ function startChapter(i){
     var _ord=[];
     ['mc','multi','tf','calc'].forEach(function(tp){ _ord=_ord.concat(shuffle(_bk[tp])); });
     qList=_ord;
+    /* 首领章兜底：不足 24 题时从三库补齐（不改变普通章配额） */
+    if(ch.boss && qList.length<24){
+      try{ [].concat(typeof MA!=='undefined'?MA:[],typeof ST!=='undefined'?ST:[],typeof AU!=='undefined'?AU:[])
+        .filter(function(x){return x.pool!=='extra'&&qList.indexOf(x)<0;})
+        .slice(0,24-qList.length).forEach(function(x){qList.push(x);}); }catch(e){}
+    }
     /* 补足到 39 题：从本科目整库补单选（不跨科目） */
     if(!CALCONLY && !MEMO && !ch.boss && qList.length<39){
       try{
