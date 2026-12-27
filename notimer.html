@@ -511,8 +511,11 @@ for(var i=ST.length-1;i>=0;i--){if(aud.test(ST[i].k||'')){AU.push(ST.splice(i,1)
 (function(){
 function launch(pool,name){poolFrom=pool;CALCONLY=true;MODE='normal';if(window.__setModName)window.__setModName(name||'专项');var bs=[].slice.call(document.querySelectorAll('button'));
 var b=bs.filter(function(x){return x.textContent.replace(/\s/g,'').indexOf('出战')>=0;})[0];if(b)b.click();}
-function calcMA(){return MA.filter(function(x){return x.t==='calc';});}
-function calcST(){return ST.filter(function(x){return x.t==='calc';});}
+var KMA=['成本性态与三类成本','混合成本与分解（含高低点法）','变动成本法与完全成本法','贡献毛益三种形式','保本点（量/额/作业率）','保利点与目标利润','安全边际','相关成本与无关成本','亏损产品是否停产','自制还是外购','约束资源最优安排','特殊订单决策','差量分析法','存货决策（EOQ）','标准成本差异','边际成本','内部转移价格','长期投资决策方法'];
+var KST=['离散系数','点估计与区间估计','样本量确定','统计指数与指数体系','因素分析','指数体系与因素分析','组中值与加权平均','方差分析'];
+function pickByK(banks,keys){var out=[];banks.forEach(function(b){b.forEach(function(x){if(x.t==='calc'&&keys.indexOf(x.k)>=0)out.push(x);});});return out;}
+function calcMA(){return pickByK([MA,ST,AU],KMA);}
+function calcST(){return pickByK([MA,ST,AU],KST);}
 function sub(bank,k){return bank.filter(function(x){return x.t==='calc'&&x.k===k;});}
 function build(){if(document.getElementById('modPanel'))return;
  var box=document.createElement('div');box.id='modPanel';
@@ -1655,14 +1658,21 @@ setInterval(run,400);
 var menu=document.getElementById('lyMenu');var show=!!(menu&&menu.classList.contains('show'));
 b.style.display=show?'flex':'none';},200);})();
 </script>
-</body>
-</html>
+<script id="FINALBUCKET2">
 /*FINALBUCKET 所有题库生成完毕后统一按 k 归位（最后执行，覆盖任何早期搬库）*/
 (function(){
 var STK=/总体|样本|参数|统计量|概率抽样|抽样误差|置信|假设检验|两类错误|p ?值|相关系数|回归|判定系数|时间序列|季节|循环|指数|因素分析|离散系数|组中值|中位数|众数|均值|方差|标准差|描述统计|推断统计/;
 var MAK=/成本性态|混合成本|高低点|变动成本法与完全成本法|完全成本法|贡献毛益|保本|保利|安全边际|沉没成本|机会成本|责任中心|剩余收益|投资报酬率|标准成本|边际成本|订单|自制还是外购|约束资源|差量|预算编制|存货决策|组中值与加权平均/;
 var AUD=/审计|绩效|内控|内部控制|3E/;
-function run(){var all=[].concat(MA,ST,AU);MA.length=0;ST.length=0;AU.length=0;
+function inferK(q){var t=q.q||'';
+ if(/置信区间|样本量|允许误差/.test(t))return '点估计与区间估计';
+ if(/离散系数|标准差÷均值|变异系数/.test(t))return '离散系数';
+ if(/组中值|分组/.test(t))return '组中值与加权平均';
+ if(/指数|因素分析|连环替代/.test(t))return '因素分析';
+ if(/保本|保利|安全边际|贡献毛益/.test(t))return '保本点（量/额/作业率）';
+ if(/高低点|混合成本/.test(t))return '混合成本与分解（含高低点法）';
+ return null;}
+function run(){var all=[].concat(MA,ST,AU);all.forEach(function(q){if(!q.k||q.k==='计算题·公式'){var k=inferK(q);if(k)q.k=k;}});MA.length=0;ST.length=0;AU.length=0;
  all.forEach(function(q){var k=q.k||'';
   if(AUD.test(k)){AU.push(q);return;}
   if(/组中值|因素分析|离散系数|指数|抽样|假设检验|方差|回归|时间序列|中位数|众数|均值|标准差|统计/.test(k)&&!MAK.test(k)){ST.push(q);return;}
@@ -1672,3 +1682,6 @@ function run(){var all=[].concat(MA,ST,AU);MA.length=0;ST.length=0;AU.length=0;
 run();
 window.__rebucket=run;
 })();
+</script>
+</body>
+</html>
