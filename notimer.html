@@ -590727,7 +590727,7 @@ function run(){var all=[].concat(MA,ST,AU);all.forEach(function(q){if(!q.k||q.k=
 
 
 
-  (function(){var s=String(q.q||'')+' '+String(q.e||'');
+  (function(){if(q.__bank){q.__bank.push(q);return;}var s=String(q.q||'')+' '+String(q.e||'');
    if(/审计|经济责任|财政财务收支|被审计单位/.test(s)&&!/保本|贡献毛益|成本差异/.test(s)){(typeof AU!=='undefined'?AU:ST).push(q);return;}
    if(/保本|成本差异|贡献毛益|变动成本|固定成本|作业成本|标准成本/.test(s)){(typeof MA!=='undefined'?MA:ST).push(q);return;}
    if(/假设检验|抽样|回归|指数|离散系数|方差分析|组中值/.test(s)){ST.push(q);return;}
