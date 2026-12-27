@@ -357,6 +357,8 @@ __tagByPrefix(MA); __tagByPrefix(ST); __tagByPrefix(AU);
   a:0,t:'calc',k:'混合成本与分解（含高低点法）',
   e:'b =（高点成本−低点成本）÷（高点业务量−低点业务量）= 800÷500 = 1.6，与具体数值无关，考的是算式方向。'});
 })();
+/*HARDSHUF 打散新增难题的正确项位置*/
+(function(){var qs=[].concat(MA,ST,AU).filter(function(x){return ['方差分析','因素分析','样本量确定'].indexOf(x.k)>=0&&x.t==='calc';});qs.forEach(function(x,i){var t=(i+1)%4;if(t!==x.a&&t<x.o.length){var tmp=x.o[x.a];x.o[x.a]=x.o[t];x.o[t]=tmp;x.a=t;}});})();
 /*DEADQ 删除固定数字的死答案题*/MI=0;for(var i=MA.length-1;i>=0;i--){if(MA[i].q.indexOf('固定成本 80000')>=0){MA.splice(i,1);MI++;}}window.__DEADQ=MI;
 /*EXPANDQ 按薄弱知识点补题（每点 3 题，k 写死）*/
 (function(){var NEWQ=[];function P(bank,k,arr){arr.forEach(function(x){x.k=k;if(!x.t)x.t='mc';bank.push(x);NEWQ.push(x);});}
