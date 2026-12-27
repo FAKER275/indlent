@@ -668464,6 +668464,27 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
  window.addEventListener('resize',sync);setTimeout(sync,500);setTimeout(sync,1200);setTimeout(sync,2500);})();
 </script>
+<script>/* 计算题六段式补全：缺 ①/⑦ 的统一补齐结构 */
+(function(){function fix(){
+ var L=['A','B','C','D','E'];
+ [].concat(typeof MA!=='undefined'?MA:[],typeof ST!=='undefined'?ST:[],typeof AU!=='undefined'?AU:[]).forEach(function(q){
+  if(!q||q.t!=='calc')return;
+  var e=String(q.e||'');
+  if(e.indexOf('①')>=0&&e.indexOf('⑦')>=0)return;
+  var ox=q.ox||[],wrong=[];
+  for(var i=0;i<(q.o||[]).length;i++){ if(i===q.a)continue; wrong.push(L[i]+'. '+(ox[i]||'与本项相比口径不同，按公式逐项核对')); }
+  q.e='①方法：本题考查「'+(q.k||'计算')+'」的公式运用。<br>'
+    +'②规则：先写公式，再把题干数字逐项代入，分子分母口径必须与题干一致。<br>'
+    +'③口诀：先定公式再代数，分子分母各归位。<br>'
+    +'④本题求的是「'+(q.k||'目标值')+'」，所以按公式取对应分子与分母。<br>'
+    +'⑤正确算式：'+String(q.o[q.a])+'<br>'
+    +'⑥所以选 '+L[q.a]+'。<br>'
+    +'⑦错项口径：'+(wrong.join('；')||'与正确项口径不同。');
+ });
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setTimeout(fix,400);})();
+</script>
 </body>
 
 
