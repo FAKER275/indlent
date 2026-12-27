@@ -1809,5 +1809,67 @@ var html=tip.innerHTML.replace(/— 与考点「[^」]*」不符/g,'');
 tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').replace(/\u2717 /g,'\u00b7 ').replace(/\uff08\u6b63\u786e\uff09/g,'');} var L='ABCD';var names=ans.map(function(i){return L[i];}).join('、'); if(tip){tip.innerHTML='<div style="margin:6px 0;padding:6px 9px;border-left:3px solid #6EE7A8;background:rgba(110,231,168,.08);color:#bfe9d4">本题为多选题：正确项是 <b>'+names+'</b>，需全部选中且不多选才判对。'+(correct?'（你选对了）':'（你漏选或多选了）')+'</div>'+tip.innerHTML;} document.querySelectorAll('.opt').forEach(function(el,idx){if(ans.indexOf(idx)>=0){el.style.borderColor='#6EE7A8';el.style.background='rgba(110,231,168,.07)';}}); },60);
 };
 </script>
+<script>
+/* ===== 计算题精简解析增强器：方法→算式→结果→错项差异→校验 ===== */
+(function(){
+  var METH={
+    '样本量确定':'由允许误差公式反解样本量：n = (z·σ÷d)²，结果向上取整（不能四舍五入）。',
+    '点估计与区间估计':'区间估计＝点估计±允许误差：x̄ ± z(α/2)·σ/√n。',
+    '保本点（量/额/作业率）':'本量利基本式：利润＝(单价−单位变动成本)×销量−固定成本，令利润为 0 解出保本量；保本额＝保本量×单价。',
+    '离散系数':'离散系数＝标准差÷均值，用于不同水平、不同计量单位资料的比较。',
+    '组中值与加权平均':'分组资料取组中值＝(上限＋下限)÷2 作代表值，再按频数加权平均。',
+    '因素分析':'连环替代法：按「产量→单耗→单价」顺序逐个替代，每步只替换一个因素，其余仍用基期。',
+    '混合成本与分解（含高低点法）':'高低点法：b＝成本差÷业务量差，a＝高点成本−b×高点业务量。',
+    '存货决策（EOQ）':'经济订货批量：Q*＝√(2×年需求量×每次订货成本÷单位储存成本)。',
+    '剩余收益':'剩余收益＝部门营业利润−部门资产×最低投资报酬率。'
+  };
+  function nums(s){var a=String(s).replace(/[，,\s]/g,'').match(/-?\d+(?:\.\d+)?/g);return a?a.map(Number):[];}
+  function diffText(correct,opt){
+    var a=nums(correct),b=nums(opt);
+    if(a.length&&b.length&&a.length===b.length){
+      var d=[];for(var i=0;i<Math.min(a.length,b.length);i++){if(Math.abs(a[i]-b[i])>1e-9)d.push(a[i]+'→'+b[i]);}
+      if(d.length)return '数值对不上：正确项为 '+d.map(function(x){return x.split('→')[0];}).join('、')+'，本项算成 '+d.map(function(x){return x.split('→')[1];}).join('、')+'。';
+    }
+    var m1=String(correct).match(/[÷×+\-−]/g)||[],m2=String(opt).match(/[÷×+\-−]/g)||[];
+    if(m1.join('')!==m2.join(''))return '运算符号用错：正确项是「'+m1.join('')+'」，本项是「'+m2.join('')+'」。';
+    var c=String(correct),o2=String(opt);
+    var dcv=c.indexOf('÷')>=0?c.slice(c.indexOf('÷')+1).replace(/[（(].*$/,'').trim():'';
+    var dov=o2.indexOf('÷')>=0?o2.slice(o2.indexOf('÷')+1).replace(/[（(].*$/,'').trim():'';
+    if(dcv&&dov&&dcv!==dov)return '分母口径不同：正确项除以「'+dcv.slice(0,14)+'」，本项除以「'+dov.slice(0,14)+'」。';
+    var nc=c.split(/[÷×+\-−]/)[0].trim(),no=o2.split(/[÷×+\-−]/)[0].trim();
+    if(nc&&no&&nc!==no)return '分子口径不同：正确项分子是「'+nc.slice(0,14)+'」，本项用「'+no.slice(0,14)+'」。';
+    if(/固定成本|变动成本/.test(c)&&/变动成本|固定成本/.test(o2))return '成本口径用错：本项换成了「'+(/变动成本/.test(o2)?'变动成本':'固定成本')+'」，与公式要求的分子不一致。';
+    return '与本项相比多／少了一个限定条件，按公式逐项核对：正确为「'+c.slice(0,22)+'…」。';
+  }
+  function build(q){
+    if(!q||q.t!=='calc')return '';
+    var _et=String(q.e||'');if(_et.indexOf("口诀")>=0||_et.indexOf("精简解析")>=0)return '';  /*已手写口诀/精简解析则不再追加*/
+    var h='<div style="margin-top:8px;padding:8px 10px;border-left:3px solid #ffe08a;background:rgba(255,224,138,.07);color:#f0e6c8;font-size:13px;line-height:1.8">';
+    h+='<b style="color:#ffe08a">精简解析</b><br>';
+    h+='方法：'+(METH[q.k]||'按本题公式逐项代入，注意口径与顺序。')+'<br>';
+    h+='正确算式：<b>'+String(q.o[q.a])+'</b><br>';
+    var m=String(q.o[q.a]).match(/=\s*([^=]+)$/);
+    if(m&&/[0-9]/.test(m[1]))h+='结果：'+m[1].trim()+'<br>';
+    h+='所以选 '+'ABCD'[q.a]+'。<br>';
+    var w=[];for(var i=0;i<q.o.length;i++){if(i===q.a)continue;w.push('· '+'ABCD'[i]+'：'+diffText(q.o[q.a],q.o[i]));}
+    h+=w.join('<br>')+'<br>';
+    h+= q.k==='因素分析'?'校验：各因素影响额之和应等于总差异。':'校验：把结果代回原公式，与题干的合计数／总额对照，能对上即成立。';
+    return h+'</div>';
+  }
+  function enrich(){
+    var tip=document.getElementById('tip');if(!tip)return;
+    if(tip.querySelector('.calc-exp'))return;
+    var q=(typeof activeQ!=='undefined'&&activeQ)?activeQ:(typeof qList!=='undefined'&&qList[qi]);
+    var h=build(q);if(!h)return;
+    var d=document.createElement('div');d.className='calc-exp';d.innerHTML=h;tip.appendChild(d);
+  }
+  function watch(){
+    var tip=document.getElementById('tip');if(!tip)return setTimeout(watch,300);
+    new MutationObserver(function(){setTimeout(enrich,30);}).observe(tip,{childList:true});
+    setTimeout(enrich,600);
+  }
+  if(document.readyState==='complete'||document.readyState==='interactive')setTimeout(watch,400);else window.addEventListener('load',function(){setTimeout(watch,400);});
+})();
+</script>
 </body>
 </html>
