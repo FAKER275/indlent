@@ -1954,5 +1954,25 @@ tip.innerHTML=html;tip.innerHTML=tip.innerHTML.replace(/\u2713 /g,'\u00b7 ').rep
   if(document.readyState==='complete'||document.readyState==='interactive')setTimeout(watch,400);else window.addEventListener('load',function(){setTimeout(watch,400);});
 })();
 </script>
+<script>
+/* ===== 口诀/长解析统一收纳：隐藏重复行，让解析区自己滚动 ===== */
+(function(){
+  function tidy(){
+    var tip=document.getElementById('tip');if(!tip)return;
+    var txt=tip.textContent||'';
+    if(txt.indexOf('口诀')<0&&txt.indexOf('精简解析')<0)return;
+    var kids=tip.querySelectorAll('div');
+    for(var i=0;i<kids.length;i++){var t=(kids[i].textContent||'').trim();
+      if(/^[\u2713\u2717]/.test(t))kids[i].style.display='none';
+      if(t.indexOf('逐项错因')===0)kids[i].style.display='none';
+    }
+    tip.style.maxHeight='196px';tip.style.overflowY='auto';tip.style.overflowX='hidden';tip.style.paddingBottom='10px';
+  }
+  function boot(){var tip=document.getElementById('tip');if(!tip)return setTimeout(boot,400);
+    new MutationObserver(function(){tidy();}).observe(tip,{childList:true,subtree:true});
+    tidy();setTimeout(tidy,300);setTimeout(tidy,900);}
+  if(document.readyState==='loading')window.addEventListener('load',function(){setTimeout(boot,400);});else setTimeout(boot,400);
+})();
+</script>
 </body>
 </html>
