@@ -511,18 +511,20 @@ for(var i=ST.length-1;i>=0;i--){if(aud.test(ST[i].k||'')){AU.push(ST.splice(i,1)
 function launch(pool,name){poolFrom=pool;CALCONLY=true;MODE='normal';if(window.__setModName)window.__setModName(name||'专项');var bs=[].slice.call(document.querySelectorAll('button'));
 var b=bs.filter(function(x){return x.textContent.replace(/\s/g,'').indexOf('出战')>=0;})[0];if(b)b.click();}
 var KMA=['成本性态与三类成本','混合成本与分解（含高低点法）','变动成本法与完全成本法','贡献毛益三种形式','保本点（量/额/作业率）','保利点与目标利润','安全边际','相关成本与无关成本','亏损产品是否停产','自制还是外购','约束资源最优安排','特殊订单决策','差量分析法','存货决策（EOQ）','标准成本差异','剩余收益','边际成本','内部转移价格','长期投资决策方法'];
+var KAU=['中央银行应上缴'];
 var KST=['离散系数','点估计与区间估计','样本量确定','统计指数与指数体系','因素分析','指数体系与因素分析','组中值与加权平均','方差分析','时间序列','离散程度'];
 function pickByK(banks,keys){var out=[];banks.forEach(function(b){b.forEach(function(x){if(x.t==='calc'&&keys.indexOf(x.k)>=0)out.push(x);});});return out;}
 function calcMA(){return pickByK([MA,ST,AU],KMA);}
 function calcST(){return pickByK([MA,ST,AU],KST);}
+function calcAU(){return pickByK([MA,ST,AU],KAU);}
 function sub(bank,k){return bank.filter(function(x){return x.t==='calc'&&x.k===k;});}
 function build(){if(document.getElementById('modPanel'))return;
  var box=document.createElement('div');box.id='modPanel';
  box.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9998;display:flex;flex-wrap:wrap;gap:6px;max-width:520px;justify-content:flex-end';
  var items=[['管会计算',function(){launch(calcMA(),'管会计算');}],['统计计算',function(){launch(calcST(),'统计计算');}],
    ['判断专项',function(){launch(ST.filter(function(x){return x.t==='tf';}).concat(AU.filter(function(x){return x.t==='tf';})),'判断专项');}],
-   ['多选专项',function(){launch(ST.filter(function(x){return x.t==='multi';}).concat(AU.filter(function(x){return x.t==='multi';})),'多选专项');}],
-   ['因素分析',function(){launch(sub(ST,'因素分析'));}],['参数估计',function(){launch(sub(ST,'点估计与区间估计').concat(sub(ST,'样本量确定')));}],
+   ['排除式单选',function(){launch(ST.filter(function(x){return x.t==='multi';}).concat(AU.filter(function(x){return x.t==='multi';})),'多选专项');}],
+   ['审计计算',function(){launch(calcAU(),'审计计算');}],['因素分析',function(){launch(sub(ST,'因素分析'));}],['参数估计',function(){launch(sub(ST,'点估计与区间估计').concat(sub(ST,'样本量确定')));}],
    ['离散系数',function(){launch(sub(ST,'离散系数'));}],['组中值',function(){launch(sub(ST,'组中值与加权平均'));}]];
  items.forEach(function(it){var b=document.createElement('button');b.className='btn ghost';b.textContent=it[0];
   b.style.fontSize='12px';b.onclick=it[1];box.appendChild(b);});
