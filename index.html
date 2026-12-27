@@ -200,6 +200,7 @@ button,#next,.btn{font-size:15px!important;min-height:42px!important;}
 #modPanel{opacity:.92}
 </style>
 <style id="HIDECALC">#btnCalc{display:none!important}</style>
+<style id="BTNFIX">#tip{max-height:150px!important;overflow-y:auto!important}#nextRow{flex:0 0 46px!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important}</style>
 </head>
 <body>
 <div id="ROTATEHINT"><div style="font-size:38px">↻</div>请横过手机游玩<br><span style="color:#6e8579;font-size:13px">点下面按钮可自动全屏横屏</span><button id="rotBtn" style="margin-top:16px;padding:12px 26px;border-radius:10px;border:1px solid #7cf7c4;background:#12291e;color:#7cf7c4;font-size:16px">进入横屏全屏</button></div><script>document.addEventListener("click",function(e){if(!e.target||e.target.id!=="rotBtn")return;var d=document.documentElement;try{(d.requestFullscreen?d.requestFullscreen():d.webkitRequestFullscreen&&d.webkitRequestFullscreen());}catch(_){ }setTimeout(function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(_){ }var h=document.getElementById("ROTATEHINT");if(h)h.style.display="none";if(typeof fit==="function")fit();else window.dispatchEvent(new Event("resize"));},260);});</script>
@@ -522,7 +523,8 @@ function build(){if(document.getElementById('modPanel'))return;
    ['离散系数',function(){launch(sub(ST,'离散系数'));}],['组中值',function(){launch(sub(ST,'组中值与加权平均'));}]];
  items.forEach(function(it){var b=document.createElement('button');b.className='btn ghost';b.textContent=it[0];
   b.style.fontSize='12px';b.onclick=it[1];box.appendChild(b);});
- document.body.appendChild(box);}
+ document.body.appendChild(box);
+ window.__panel=box;} 
 window.addEventListener('DOMContentLoaded',build);setTimeout(build,600);
 })();
 /*MULTIFIX 多选改为否定式唯一答案，避免“多正确项只标一个”*/
@@ -1647,6 +1649,11 @@ new MutationObserver(run).observe(document.documentElement,{childList:true,subtr
 setInterval(run,400);
 })();
 </script>
+<script id="PANELHIDE2">
+(function(){setInterval(function(){var b=document.getElementById('modPanel');if(!b)return;
+var menu=document.getElementById('lyMenu');var show=!!(menu&&menu.classList.contains('show'));
+b.style.display=show?'flex':'none';},200);})();
+</script>
 </body>
 </html>
 /*FINALBUCKET 所有题库生成完毕后统一按 k 归位（最后执行，覆盖任何早期搬库）*/
@@ -1664,4 +1671,3 @@ function run(){var all=[].concat(MA,ST,AU);MA.length=0;ST.length=0;AU.length=0;
 run();
 window.__rebucket=run;
 })();
-
